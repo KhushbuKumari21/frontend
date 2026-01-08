@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Management System
 
-## Getting Started
+A full-stack Task Management Application built with Next.js (frontend) and Node.js + TypeScript + Prisma (backend).
+Users can register, log in, create, edit, delete, and mark tasks as complete.
+The app is responsive and includes authentication using JWT tokens.
 
-First, run the development server:
+# Tech Stack
 
-```bash
+## Frontend:
+
+Next.js (App Router) + TypeScript
+React hooks (useState, useEffect)
+Axios for API requests
+React Toastify for notifications
+Tailwind CSS / custom CSS for styling
+
+## Backend:
+
+Node.js + TypeScript
+Express.js for routing
+Prisma ORM + MySQL / PostgreSQL
+JWT Authentication (Access & Refresh tokens)
+Bcrypt for password hashing
+
+## Features
+
+User authentication: Register, Login, Logout
+Create, read, update, delete tasks
+Mark tasks as completed / pending
+Filter tasks by status and search by title
+Responsive UI for mobile and desktop
+Pagination support
+Loader/spinner during API calls
+Edit task with separate input and buttons
+Toast notifications for success/error
+
+📁 Project Structure
+Backend
+backend/
+├─ src/
+│ ├─ controllers/
+│ │ ├─ auth.controller.ts
+│ │ └─ task.controller.ts
+│ ├─ controllers/validators/
+│ │ ├─ auth.schema.ts
+│ │ └─ task.schema.ts
+│ ├─ middleware/
+│ │ ├─ auth.middleware.ts
+│ │ └─ error.middleware.ts
+│ ├─ routes/
+│ │ ├─ auth.routes.ts
+│ │ └─ task.routes.ts
+│ ├─ utils/
+│ │ └─ AppError.ts
+│ ├─ app.ts
+│ ├─ server.ts
+│ └─ prisma.ts
+├─ prisma/
+│ └─ schema.prisma
+├─ package.json
+├─ tsconfig.json
+└─ .env
+
+Frontend
+
+frontend/
+├─ components/
+│ ├─ Layout.tsx
+│ ├─ TaskItem.tsx
+│ └─ Toast.tsx
+├─ pages/
+│ ├─ \_app.tsx
+│ ├─ index.tsx (Login)
+│ ├─ register.tsx
+│ └─ dashboard.tsx
+├─ utils/
+│ └─ api.ts
+├─ public/
+├─ styles/
+│ └─ globals.css
+├─ package.json
+└─ tsconfig.json
+
+⚡ ## Backend Setup
+
+Clone the repo and navigate to the backend folder:
+git clone <repo-url>
+cd backend
+
+### Install dependencies:
+
+npm install
+
+Configure environment variables (.env):
+DATABASE_URL=""
+JWT_SECRET="your_jwt_secret"
+PORT=5000
+
+**
+Run Prisma migrations:**
+npx prisma migrate dev --name init
+
+### Start the server:
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Backend API will be running at: **http://localhost:5000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+⚡ Frontend Setup
+Navigate to frontend folder:
+cd frontend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Install dependencies:
 
-## Learn More
+npm install
+Configure API base URL (if needed) in utils/api.ts:
 
-To learn more about Next.js, take a look at the following resources:
+### Start the frontend development server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+npm run dev
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Frontend will run at: **http://localhost:3000**
